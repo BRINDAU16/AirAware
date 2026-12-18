@@ -1,0 +1,4 @@
+﻿model,data,predictors,target,MAE_mean,MAE_spread,RMSE_mean,RMSE_spread,R2,validation,status
+Linear Regression (Generalized Linear Model),"city_day_complete_cases; 16,010 rows; complete cases",PM2.5|PM10|NO2|SO2|CO|O3,AQI,21.544,0.283,33.733,2.938,,AI Studio Auto Model internal validation; exact split/fold setup not verified,Measured; R2 not reported
+Decision Tree Regression,"city_day_complete_cases; 16,010 rows; complete cases",PM2.5|PM10|NO2|SO2|CO|O3,AQI,19.035,0.693,32.461,2.391,,AI Studio Auto Model internal validation; exact split/fold setup not verified,Measured; R2 not reported
+Random Forest Regression,"city_day_complete_cases; 16,010 rows; complete cases",PM2.5|PM10|NO2|SO2|CO|O3,AQI,18.323,0.492,31.231,2.505,,AI Studio Auto Model internal validation; exact split/fold setup not verified,Measured; R2 not reported

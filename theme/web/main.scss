@@ -1,3 +1,655 @@
 @import "custom-variables";
 @import "theme-dark";
 @import "theme-neutral";
+
+/* ==========================================================
+   AirAware design system (navy / teal / green, bubbly cards)
+   Light mode is the default. Dark mode is enabled by the class
+   body.aa-theme-dark, set by the JSA_ApplyTheme JavaScript action.
+   ========================================================== */
+:root {
+    --aa-navy: #0b1f3a;
+    --aa-navy-2: #12305a;
+    --aa-teal: #0d9488;
+    --aa-teal-dark: #0f766e;
+    --aa-green: #22c55e;
+    --aa-surface: #ffffff;
+    --aa-bg: #f3f6f9;
+    --aa-border: #e2e8f0;
+    --aa-text: #0f172a;
+    --aa-muted: #64748b;
+    --aa-radius: 20px;
+    --aa-shadow: 0 8px 24px rgba(11, 31, 58, 0.08);
+    --aa-shadow-hover: 0 14px 32px rgba(13, 148, 136, 0.18);
+
+    --brand-primary: #0d9488;
+    --brand-success: #16a34a;
+    --brand-warning: #d97706;
+    --brand-danger: #dc2626;
+    --bg-color: var(--aa-bg);
+    --font-color-header: var(--aa-navy);
+    --sidebar-bg: linear-gradient(180deg, #0b1f3a, #12305a);
+    --topbar-bg: linear-gradient(90deg, #0b1f3a, #12305a);
+    --navsidebar-bg: linear-gradient(180deg, #0b1f3a, #12305a);
+    --navigation-bg-hover: rgba(45, 212, 191, 0.18);
+    --navigation-bg-active: rgba(45, 212, 191, 0.32);
+    --navigation-color: #e6f1ff;
+    --navigation-color-hover: #ffffff;
+    --navigation-color-active: #ffffff;
+    --navigation-border-radius: 12px;
+    --card-border-radius: 20px;
+    --btn-border-radius: 12px;
+    --form-input-border-radius: 12px;
+}
+
+body,
+.region-content,
+.mx-page {
+    background-color: var(--aa-bg);
+}
+
+/* ---------- Hero header (first row of both pages) ---------- */
+.mx-name-dashboardGrid > .row:first-child,
+.mx-name-predictionGrid > .row:first-child {
+    background: linear-gradient(120deg, var(--aa-navy) 0%, var(--aa-navy-2) 55%, var(--aa-teal) 130%);
+    border-radius: var(--aa-radius);
+    padding: 28px 24px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--aa-shadow);
+    align-items: center;
+}
+.mx-name-headingText,
+.mx-name-predictionHeading {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+.mx-name-subHeadingText,
+.mx-name-predictionSubHeading {
+    color: #b6e9e2 !important;
+    margin: 0;
+}
+.mx-name-dashboardGrid > .row:first-child .control-label,
+.mx-name-dashboardGrid > .row:first-child label {
+    color: #ffffff;
+    font-weight: 600;
+}
+.mx-name-citySelector .widget-combobox-input-container,
+.mx-name-citySelector .widget-combobox-selected-items {
+    border-radius: 14px;
+}
+.mx-name-citySelector .widget-combobox {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Shared bubbly card style ---------- */
+.mx-name-aqiCard,
+.mx-name-advisoryCard,
+.mx-name-pm25Card,
+.mx-name-pm10Card,
+.mx-name-no2Card,
+.mx-name-so2Card,
+.mx-name-coCard,
+.mx-name-o3Card,
+.mx-name-trendCard,
+.mx-name-inputCard,
+.mx-name-resultsCard {
+    background: var(--aa-surface);
+    border: 1px solid var(--aa-border);
+    border-radius: var(--aa-radius);
+    box-shadow: var(--aa-shadow);
+    padding: 24px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.mx-name-aqiCard:hover,
+.mx-name-advisoryCard:hover,
+.mx-name-pm25Card:hover,
+.mx-name-pm10Card:hover,
+.mx-name-no2Card:hover,
+.mx-name-so2Card:hover,
+.mx-name-coCard:hover,
+.mx-name-o3Card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--aa-shadow-hover);
+}
+
+/* equal-height cards in the record grid */
+.mx-name-recordGrid > .row > [class*="col-"] {
+    display: flex;
+    flex-direction: column;
+}
+.mx-name-recordGrid > .row > [class*="col-"] > div {
+    flex: 1;
+}
+
+/* ---------- AQI overview card (focal point) ---------- */
+.mx-name-aqiCard {
+    border-top: 6px solid var(--aa-teal);
+    background: radial-gradient(circle at 80% 0%, #d1fae5 0%, #ffffff 55%);
+    text-align: center;
+    padding: 36px 28px;
+}
+.mx-name-aqiLabel,
+.mx-name-predictedAqiLabel,
+.mx-name-predictedCategoryLabel,
+.mx-name-advisoryLabel,
+.mx-name-modelNameLabel,
+.mx-name-pm25Label,
+.mx-name-pm10Label,
+.mx-name-no2Label,
+.mx-name-so2Label,
+.mx-name-coLabel,
+.mx-name-o3Label {
+    color: var(--aa-muted) !important;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.mx-name-aqiValue,
+.mx-name-predictedAqiValue {
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--aa-teal-dark) !important;
+    margin: 4px 0 8px;
+}
+.mx-name-aqiValue {
+    font-size: 96px;
+}
+.mx-name-aqiCategory,
+.mx-name-predictedCategoryValue {
+    color: var(--aa-navy);
+    font-weight: 700;
+}
+.mx-name-aqiCategory {
+    font-size: 22px;
+}
+.mx-name-aqiStatus {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 8px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    background: #dcfce7;
+    color: #166534;
+    border: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Severity colours (applied through dynamic classes) */
+.aq-good { background: #dcfce7 !important; color: #166534 !important; }
+.aq-moderate { background: #fef3c7 !important; color: #92400e !important; }
+.aq-sensitive { background: #ffedd5 !important; color: #9a3412 !important; }
+.aq-unhealthy { background: #fee2e2 !important; color: #991b1b !important; }
+.aq-vunhealthy { background: #ede9fe !important; color: #5b21b6 !important; }
+.mx-name-aqiValue.aq-good, .mx-name-predictedAqiValue.aq-good { background: none !important; color: #16a34a !important; }
+.mx-name-aqiValue.aq-moderate, .mx-name-predictedAqiValue.aq-moderate { background: none !important; color: #d97706 !important; }
+.mx-name-aqiValue.aq-sensitive, .mx-name-predictedAqiValue.aq-sensitive { background: none !important; color: #ea580c !important; }
+.mx-name-aqiValue.aq-unhealthy, .mx-name-predictedAqiValue.aq-unhealthy { background: none !important; color: #dc2626 !important; }
+.mx-name-aqiValue.aq-vunhealthy, .mx-name-predictedAqiValue.aq-vunhealthy { background: none !important; color: #7c3aed !important; }
+
+/* ---------- Advisory card ---------- */
+.mx-name-advisoryCard {
+    border-left: 8px solid var(--aa-green);
+    background: linear-gradient(160deg, #ecfdf5 0%, #ffffff 80%);
+}
+.mx-name-advisoryTitle,
+.mx-name-resultsTitle,
+.mx-name-inputTitle,
+.mx-name-trendTitle {
+    color: var(--aa-navy);
+    font-weight: 700;
+}
+.mx-name-advisoryTitle::before { content: "\1FA7A"; display: inline-block; background: #d1fae5; border-radius: 50%; padding: 6px; margin-right: 8px; }
+.mx-name-trendTitle::before { content: "\1F4C8  "; }
+.mx-name-inputTitle::before { content: "\1F9EA  "; }
+.mx-name-resultsTitle::before { content: "\1F343  "; }
+[class*="mx-name-advisory"]:not(.mx-name-advisoryCard):not(.mx-name-advisoryTitle),
+.mx-name-predictionNote {
+    color: #334155;
+    line-height: 1.6;
+}
+.mx-name-modelNameValue {
+    display: inline-block;
+    background: #ccfbf1;
+    color: var(--aa-teal-dark);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-weight: 600;
+}
+
+/* ---------- Pollutant KPI cards ---------- */
+.mx-name-pm25Card,
+.mx-name-pm10Card,
+.mx-name-no2Card,
+.mx-name-so2Card,
+.mx-name-coCard,
+.mx-name-o3Card {
+    border-top: 5px solid var(--aa-teal);
+    text-align: center;
+}
+.mx-name-pm25Card { border-top-color: #0d9488; }
+.mx-name-pm10Card { border-top-color: #14b8a6; }
+.mx-name-no2Card { border-top-color: #22c55e; }
+.mx-name-so2Card { border-top-color: #84cc16; }
+.mx-name-coCard { border-top-color: #06b6d4; }
+.mx-name-o3Card { border-top-color: #3b82f6; }
+.mx-name-pm25Value,
+.mx-name-pm10Value,
+.mx-name-no2Value,
+.mx-name-so2Value,
+.mx-name-coValue,
+.mx-name-o3Value {
+    color: var(--aa-navy) !important;
+    font-weight: 800;
+    font-size: 34px;
+    margin: 0;
+}
+.mx-name-pm25Label::before { content: "\1F32B\FE0F  "; }
+.mx-name-pm10Label::before { content: "\1F4A8  "; }
+.mx-name-no2Label::before { content: "\1F3ED  "; }
+.mx-name-so2Label::before { content: "\1F30B  "; }
+.mx-name-coLabel::before { content: "\2601\FE0F  "; }
+.mx-name-o3Label::before { content: "\2600\FE0F  "; }
+.mx-name-pm25Label::after,
+.mx-name-pm10Label::after,
+.mx-name-no2Label::after,
+.mx-name-so2Label::after,
+.mx-name-o3Label::after {
+    content: "  \B7  \B5g/m\B3";
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+.mx-name-coLabel::after {
+    content: "  \B7  mg/m\B3";
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+
+/* ---------- Trend chart ---------- */
+.mx-name-trendCard {
+    border-top: 5px solid var(--aa-green);
+    padding: 28px 28px 20px;
+}
+.mx-name-trendTitle {
+    font-size: 20px;
+}
+.mx-name-trendTitle::after {
+    content: "Historical AQI for the selected city";
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--aa-muted);
+    margin-top: 2px;
+}
+.mx-name-aqiTrendChart .main-svg {
+    background: transparent !important;
+}
+.mx-name-aqiTrendChart .scatterlayer .trace .lines path {
+    stroke: #0d9488 !important;
+    stroke-width: 3px !important;
+}
+.mx-name-aqiTrendChart .scatterlayer .trace .points path {
+    fill: #22c55e !important;
+    stroke: #ffffff !important;
+}
+.mx-name-aqiTrendChart .gridlayer path,
+.mx-name-aqiTrendChart .xgrid,
+.mx-name-aqiTrendChart .ygrid {
+    stroke: #e2e8f0 !important;
+    stroke-width: 1px !important;
+}
+.mx-name-aqiTrendChart .zerolinelayer path {
+    stroke: #cbd5e1 !important;
+}
+.mx-name-aqiTrendChart text {
+    fill: #475569 !important;
+    font-size: 12px !important;
+}
+
+/* ---------- Analytics charts (pollutants + category distribution) ---------- */
+.mx-name-pollutantCard,
+.mx-name-categoryCard {
+    background: var(--aa-surface);
+    border: 1px solid var(--aa-border);
+    border-top: 5px solid var(--aa-teal);
+    border-radius: var(--aa-radius);
+    box-shadow: var(--aa-shadow);
+    padding: 28px 28px 20px;
+    margin-top: 24px;
+    color: var(--aa-text);
+}
+.mx-name-categoryCard {
+    border-top-color: var(--aa-green);
+}
+.mx-name-pollutantTitle,
+.mx-name-categoryTitle {
+    color: var(--aa-navy);
+    font-weight: 700;
+    font-size: 20px;
+}
+.mx-name-pollutantNote,
+.mx-name-categoryNote {
+    color: var(--aa-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.mx-name-pollutantChart .main-svg,
+.mx-name-categoryChart .main-svg {
+    background: transparent !important;
+}
+.mx-name-pollutantChart text,
+.mx-name-categoryChart text {
+    fill: #475569 !important;
+    font-size: 12px !important;
+}
+.mx-name-pollutantChart .gridlayer path,
+.mx-name-categoryChart .gridlayer path,
+.mx-name-pollutantChart .ygrid,
+.mx-name-categoryChart .ygrid {
+    stroke: #e2e8f0 !important;
+}
+
+/* ---------- Prediction form ---------- */
+.mx-name-inputCard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+    border-top: 6px solid var(--aa-teal);
+}
+.mx-name-inputCard > .mx-name-inputTitle,
+.mx-name-inputCard > .mx-name-predictButton {
+    grid-column: 1 / -1;
+}
+.mx-name-inputCard .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+.mx-name-inputCard .form-group > label,
+.mx-name-inputCard .form-group > div {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    text-align: left;
+    padding-left: 0;
+    padding-right: 0;
+}
+.mx-name-inputCard .form-group > label {
+    color: var(--aa-navy);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.mx-name-inputCard .form-control {
+    border-radius: 12px;
+    border: 1.5px solid var(--aa-border);
+    background: #f8fafc;
+    padding: 10px 14px;
+}
+.mx-name-inputCard .form-control:focus {
+    border-color: var(--aa-teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+    background: #ffffff;
+}
+.mx-name-predictButton {
+    justify-self: start;
+    margin-top: 12px;
+    padding: 12px 36px;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--aa-teal), var(--aa-green));
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mx-name-predictButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(13, 148, 136, 0.45);
+    background: linear-gradient(90deg, var(--aa-teal-dark), var(--aa-green));
+    color: #ffffff;
+}
+
+/* ---------- Prediction result card (dark, distinct from input) ---------- */
+.mx-name-resultsCard {
+    background: linear-gradient(135deg, #0b1f3a 0%, #12305a 100%);
+    border: 0;
+    color: #e6f1ff;
+    text-align: center;
+}
+.mx-name-resultsCard .mx-name-resultsTitle,
+.mx-name-resultsCard .mx-name-predictedCategoryValue {
+    color: #ffffff;
+}
+.mx-name-resultsCard .mx-name-predictedAqiLabel,
+.mx-name-resultsCard .mx-name-predictedCategoryLabel,
+.mx-name-resultsCard .mx-name-advisoryLabel,
+.mx-name-resultsCard .mx-name-modelNameLabel {
+    color: #8fb4d9 !important;
+}
+.mx-name-resultsCard [class*="mx-name-advisory"]:not(.mx-name-advisoryLabel),
+.mx-name-resultsCard .mx-name-predictionNote {
+    color: #cfe3f7;
+}
+.mx-name-resultsCard .mx-name-modelNameValue {
+    background: rgba(45, 212, 191, 0.2);
+    color: #5eead4;
+}
+.mx-name-resultsCard .mx-name-predictedAqiValue {
+    font-size: 88px;
+    color: #5eead4 !important;
+}
+
+/* ---------- Theme toggle (label shows the mode you can switch to) ---------- */
+.mx-name-themeToggle {
+    display: inline-block;
+    margin-top: 12px;
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-weight: 700;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 0;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+.mx-name-themeToggle:hover,
+.mx-name-themeToggle:focus {
+    background: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+.mx-name-themeToggle::before {
+    content: "\1F319  Dark mode";
+    font-size: 14px;
+}
+
+/* ==========================================================
+   Dark mode overrides (body.aa-theme-dark)
+   ========================================================== */
+body.aa-theme-dark {
+    --aa-surface: #17233a;
+    --aa-bg: #0c1424;
+    --aa-border: #26364f;
+    --aa-text: #e6edf7;
+    --aa-muted: #9fb2cc;
+    --aa-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --aa-shadow-hover: 0 14px 32px rgba(45, 212, 191, 0.22);
+    --bg-color: #0c1424;
+    --font-color-default: #e6edf7;
+    --font-color-header: #f1f5fb;
+    --sidebar-bg: linear-gradient(180deg, #060d1b, #0d2342);
+    --topbar-bg: linear-gradient(90deg, #060d1b, #0d2342);
+    --navsidebar-bg: linear-gradient(180deg, #060d1b, #0d2342);
+    background-color: #0c1424;
+    color: #e6edf7;
+}
+body.aa-theme-dark .region-content,
+body.aa-theme-dark .mx-page,
+body.aa-theme-dark .mx-scrollcontainer-wrapper {
+    background-color: #0c1424;
+    color: #e6edf7;
+}
+body.aa-theme-dark .mx-name-aqiCard,
+body.aa-theme-dark .mx-name-advisoryCard,
+body.aa-theme-dark .mx-name-pm25Card,
+body.aa-theme-dark .mx-name-pm10Card,
+body.aa-theme-dark .mx-name-no2Card,
+body.aa-theme-dark .mx-name-so2Card,
+body.aa-theme-dark .mx-name-coCard,
+body.aa-theme-dark .mx-name-o3Card,
+body.aa-theme-dark .mx-name-trendCard,
+body.aa-theme-dark .mx-name-pollutantCard,
+body.aa-theme-dark .mx-name-categoryCard,
+body.aa-theme-dark .mx-name-inputCard {
+    background: #17233a;
+    border-color: #26364f;
+    color: #e6edf7;
+}
+body.aa-theme-dark .mx-name-aqiCard {
+    background: radial-gradient(circle at 80% 0%, #0f3d3a 0%, #17233a 60%);
+}
+body.aa-theme-dark .mx-name-advisoryCard {
+    background: linear-gradient(160deg, #11332f 0%, #17233a 80%);
+}
+body.aa-theme-dark .mx-name-advisoryTitle,
+body.aa-theme-dark .mx-name-inputTitle,
+body.aa-theme-dark .mx-name-trendTitle,
+body.aa-theme-dark .mx-name-pollutantTitle,
+body.aa-theme-dark .mx-name-categoryTitle,
+body.aa-theme-dark .mx-name-aqiCategory,
+body.aa-theme-dark .mx-name-pm25Value,
+body.aa-theme-dark .mx-name-pm10Value,
+body.aa-theme-dark .mx-name-no2Value,
+body.aa-theme-dark .mx-name-so2Value,
+body.aa-theme-dark .mx-name-coValue,
+body.aa-theme-dark .mx-name-o3Value {
+    color: #f1f5fb !important;
+}
+body.aa-theme-dark [class*="mx-name-advisory"]:not(.mx-name-advisoryCard):not(.mx-name-advisoryTitle),
+body.aa-theme-dark .mx-name-predictionNote {
+    color: #cbd8ea;
+}
+body.aa-theme-dark .mx-name-pollutantNote,
+body.aa-theme-dark .mx-name-categoryNote {
+    color: #9fb2cc;
+}
+body.aa-theme-dark .mx-name-advisoryTitle::before {
+    background: #134e4a;
+}
+body.aa-theme-dark .mx-name-modelNameValue {
+    background: rgba(45, 212, 191, 0.18);
+    color: #5eead4;
+}
+body.aa-theme-dark .mx-name-inputCard .form-group > label {
+    color: #e6edf7;
+}
+body.aa-theme-dark .form-control,
+body.aa-theme-dark .mx-name-inputCard .form-control {
+    background: #0f1a2e;
+    border-color: #2f4262;
+    color: #e6edf7;
+}
+body.aa-theme-dark .form-control::placeholder {
+    color: #7f93b0;
+}
+body.aa-theme-dark .mx-name-inputCard .form-control:focus {
+    background: #0f1a2e;
+    border-color: #2dd4bf;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+}
+body.aa-theme-dark .mx-name-citySelector .widget-combobox {
+    background: #0f1a2e;
+    color: #e6edf7;
+}
+body.aa-theme-dark .widget-combobox-menu-list,
+body.aa-theme-dark .widget-combobox-menu,
+body.aa-theme-dark .widget-combobox-item {
+    background: #17233a;
+    color: #e6edf7;
+    border-color: #26364f;
+}
+body.aa-theme-dark .widget-combobox-item:hover,
+body.aa-theme-dark .widget-combobox-item-selected,
+body.aa-theme-dark .widget-combobox-item-active {
+    background: #1f3a4d;
+    color: #ffffff;
+}
+body.aa-theme-dark .widget-combobox input,
+body.aa-theme-dark .widget-combobox-placeholder {
+    color: #e6edf7;
+}
+body.aa-theme-dark .mx-name-aqiTrendChart .gridlayer path,
+body.aa-theme-dark .mx-name-aqiTrendChart .xgrid,
+body.aa-theme-dark .mx-name-aqiTrendChart .ygrid,
+body.aa-theme-dark .mx-name-pollutantChart .gridlayer path,
+body.aa-theme-dark .mx-name-categoryChart .gridlayer path,
+body.aa-theme-dark .mx-name-pollutantChart .ygrid,
+body.aa-theme-dark .mx-name-categoryChart .ygrid {
+    stroke: #2a3b57 !important;
+}
+body.aa-theme-dark .mx-name-aqiTrendChart .zerolinelayer path {
+    stroke: #3a4f72 !important;
+}
+body.aa-theme-dark .mx-name-aqiTrendChart text,
+body.aa-theme-dark .mx-name-aqiTrendChart .legendtext,
+body.aa-theme-dark .mx-name-pollutantChart text,
+body.aa-theme-dark .mx-name-categoryChart text {
+    fill: #cbd8ea !important;
+}
+body.aa-theme-dark .mx-name-aqiTrendChart .scatterlayer .trace .lines path {
+    stroke: #2dd4bf !important;
+}
+body.aa-theme-dark .mx-name-aqiTrendChart .scatterlayer .trace .points path {
+    fill: #4ade80 !important;
+    stroke: #0c1424 !important;
+}
+body.aa-theme-dark .mx-name-dashboardGrid > .row:first-child,
+body.aa-theme-dark .mx-name-predictionGrid > .row:first-child {
+    background: linear-gradient(120deg, #07101f 0%, #0d2342 55%, #0f766e 130%);
+}
+body.aa-theme-dark .mx-name-resultsCard {
+    background: linear-gradient(135deg, #07101f 0%, #0d2342 100%);
+    border: 1px solid #26364f;
+}
+body.aa-theme-dark .mx-name-themeToggle {
+    background: rgba(45, 212, 191, 0.22);
+    border-color: #2dd4bf;
+}
+body.aa-theme-dark .mx-name-themeToggle::before {
+    content: "\2600\FE0F  Light mode";
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+    .mx-name-inputCard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .mx-name-pollutantCard,
+    .mx-name-categoryCard {
+        padding: 20px 16px 14px;
+    }
+}
+@media (max-width: 575px) {
+    .mx-name-inputCard {
+        grid-template-columns: 1fr;
+    }
+    .mx-name-aqiValue,
+    .mx-name-predictedAqiValue,
+    .mx-name-resultsCard .mx-name-predictedAqiValue {
+        font-size: 56px;
+    }
+    .mx-name-dashboardGrid > .row:first-child,
+    .mx-name-predictionGrid > .row:first-child {
+        padding: 20px 16px 12px;
+    }
+}
